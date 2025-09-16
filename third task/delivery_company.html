@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="pictures/icon.png">
+    <style>
+        body{
+         /*  background: radial-gradient(circle at center, #f1c076, #ff9933, #f08214);
+             background: linear-gradient(135deg, #ff6a00, #ffcc00);*/
+           background: linear-gradient(270deg, #e7792b, #ffcc00, #f8835f);
+           background-size: 600% 600%;
+           animation: gradientShift 15s ease infinite;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           height: 100vh;
+           flex-direction: column;/*to align them one above the other*/
+
+        }
+        @keyframes gradientShift {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+        }
+        .order-container{
+            
+            border-radius: 20px;
+            width: 300px;
+            height: 200px;
+            display: block;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins';
+            background-color:rgb(237, 237, 199);
+        }
+        .order-container h2{
+            margin-left: 35px ;
+        }
+        .order-container p{
+            padding: 10px;
+            text-align: center;
+        }
+        .confirm-button{
+            font-family: 'Poppins';
+             margin-top: 20px;
+             padding: 10px;
+             border-radius: 10px;
+             background-color:rgb(237, 237, 199) ;
+        }
+        .confirm-button:hover{
+            cursor: pointer;
+            background-color: #f8835f ;
+            color:  rgb(237, 237, 199);
+        }
+        .deliver{
+            width: 80px;
+        }
+        .scooter{
+            position: relative;
+            width: 100px;
+            animation: moveLoop 6s linear infinite;
+        }
+            @keyframes moveLoop {
+      0% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      45% {
+        transform: translateX(600px);
+        opacity: 0;
+      }
+      50% {
+        transform: translateX(-600px);
+        opacity: 0;
+      }
+      
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+   
+
+       
+    </style>
+</head>
+<body>
+    
+     <div class="order-container">
+        
+          <h2> confirm your order!</h2>
+          <p>Dear client, once you confirm this order, we will immediately proceed with delivery.</p>
+          <img src="pictures/deliver.png" class="deliver">
+     </div>
+     <button class="confirm-button" >Confirm order</button>
+     <img src="pictures/delivery-scooter.png" class="scooter " id="scooter">
+ 
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="pictures/horloge.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <!--<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">-->
+    <title>what time is it ?</title>
+    <style>
+    body{
+       display: flex; 
+       align-items: center;
+       justify-content: center;
+       flex-direction: column;
+       height: 100vh;
+       background: #302f2f;
+       color: antiquewhite;
+    }
+    .clock-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        padding-left: 40px;
+        padding-right: 40px;
+        max-width: 400px;
+        height: 100px;
+        width: 50vw;
+        box-shadow:
+              inset 0 2px 5px rgba(0, 0, 0, 0.6),
+              0 20px 50px rgba(25, 25, 25, 0.2), 
+              0 10px 30px rgba(22, 22, 22, 0.3),
+              0 0 10px rgba(18, 18, 18, 0.8);
+        
+    }
+    .clock-container:hover {
+        box-shadow:
+              inset 0 4px 8px rgba(0, 0, 0, 0.6),
+              0 30px 60px rgba(28, 28, 28, 0.4),
+              0 0 15px rgb(12, 12, 12);
+     }
+    .time{
+        font-size: 3rem;
+        letter-spacing: 0.1em;
+    }
+    .clock{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        font-family: 'Orbitron','Share Tech Mono';
+    }
+    .ampm{
+        padding-left: 10px;
+        color: #ffd700 ;/*rgb(164, 164, 121)*/
+    }
+    .date{
+        margin-top: 30px;
+        font-size: 1.4rem;
+        padding : 20px;
+        padding-left: 30px;
+        padding-right: 30px;
+        border-radius: 20px;
+           box-shadow:
+              inset 0 2px 5px rgba(0, 0, 0, 0.6),
+              0 20px 50px rgba(25, 25, 25, 0.2), 
+              0 10px 30px rgba(22, 22, 22, 0.3),
+              0 0 10px rgba(18, 18, 18, 0.8);
+        font-family: 'Orbitron';
+        color: #ffd700 ;
+    } 
+     .date:hover {
+        box-shadow:
+              inset 0 4px 8px rgba(0, 0, 0, 0.6),
+              0 30px 60px rgba(28, 28, 28, 0.4),
+              0 0 15px rgb(12, 12, 12);
+     }
+
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <h1 class="clock">
+            <span class="time">00:00:00</span>
+            <span class="ampm"> AM </span>
+        </h1>
+    </div>
+    <div class="date">
+        <span class="day">Monday</span>,
+        <span class="month">January</span>
+        <span class="year">2025</span>
+    </div>
+<script>
+function updateClock() {
+  const now = new Date();
+
+  const timeString = now.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+  const [time, amPm] = timeString.split(' ');
+  document.querySelector('.time').textContent = time;
+  document.querySelector('.ampm').textContent = amPm;
+
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayName = days[now.getDay()];
+  document.querySelector('.day').textContent = dayName;
+
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const monthName = months[now.getMonth()];
+  document.querySelector('.month').textContent = monthName;
+
+  const year = now.getFullYear();
+  document.querySelector('.year').textContent = year;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+</body>
+</html>
